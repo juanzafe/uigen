@@ -170,8 +170,10 @@ test("renders with correct layout classes", () => {
   expect(mainDiv.className).toContain("p-4");
   expect(mainDiv.className).toContain("overflow-hidden");
 
-  const scrollArea = screen.getByTestId("message-list").closest(".flex-1");
-  expect(scrollArea?.className).toContain("overflow-hidden");
+  // When messages are empty, the wrapper is a centering div, not ScrollArea
+  const emptyWrapper = screen.getByTestId("message-list").closest(".flex-1");
+  expect(emptyWrapper?.className).toContain("items-center");
+  expect(emptyWrapper?.className).toContain("justify-center");
 
   const inputWrapper = screen.getByTestId("message-input").parentElement;
   expect(inputWrapper?.className).toContain("mt-4");
